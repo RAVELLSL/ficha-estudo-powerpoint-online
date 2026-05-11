@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ficha de Estudo — Microsoft PowerPoint Online com Apoio de IA</title>
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+    :root {
+      --bg: #f7efe9;
+      --surface: #fffdf8;
+      --surface-soft: #fff4ee;
+      --ink: #221814;
+      --muted: #675a52;
+      --line: #ead9cf;
+      --accent: #d24726;
+      --accent-2: #2563eb;
+      --blue-soft: #eef4ff;
+      --green-soft: #e9f6ef;
+      --amber-soft: #fff2db;
+      --red-soft: #fff1ee;
+      --shadow: 0 14px 34px rgba(70, 32, 18, 0.14);
+      --radius: 16px;
+      --topbar-h: 70px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      line-height: 1.62;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(143, 77, 31, 0.12), transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(15, 100, 91, 0.1), transparent 24%),
+        var(--bg);
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      font-family: "Merriweather", Georgia, serif;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      font-size: 1.04rem;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #2f3a44;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .book-app {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 18px 18px;
+      height: calc(100dvh - var(--topbar-h));
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      overflow: auto;
+    }
+
+    .sidebar h2 {
+      font-family: "Merriweather", serif;
+      font-size: 1.02rem;
+      margin: 0 0 8px;
+      color: #302116;
+    }
+
+    .sidebar p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .sidebar-nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .sidebar-nav a {
+      text-decoration: none;
+      color: #2f2a24;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      border-color: rgba(143, 77, 31, 0.35);
+      color: var(--accent);
+      transform: translateX(2px);
+      background: #fff;
+    }
+
+    .viewer {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(110deg, #7c2d12, #d24726);
+      color: #f9ebd4;
+      border: 1px solid rgba(255, 238, 210, 0.24);
+      border-radius: 999px;
+      padding: 8px 10px;
+      box-shadow: 0 10px 22px rgba(31, 19, 10, 0.28);
+    }
+
+    .viewer-status {
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .viewer-preference {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #f9ebd4;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .viewer-preference select {
+      appearance: none;
+      border: 1px solid rgba(255, 238, 210, 0.36);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f9ebd4;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .viewer-preference select option {
+      color: #261a12;
+      background: #fffaf2;
+    }
+
+    .viewer-toolbar button {
+      appearance: none;
+      border: 1px solid rgba(255, 238, 210, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f9ebd4;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .viewer-toolbar button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .viewer-stage {
+      position: relative;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255, 252, 246, 0.6);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 0;
+      overflow: hidden;
+      transition: opacity 0.28s ease;
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .page-content {
+      width: 100%;
+      padding: clamp(18px, 2.2vw, 34px);
+      transform-origin: top left;
+      will-change: transform;
+    }
+
+    .viewer-stage.mode-reading .page.active {
+      overflow: auto;
+    }
+
+    .viewer-stage.mode-reading .page.active::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .viewer-stage.mode-reading .page.active::-webkit-scrollbar-thumb {
+      background: rgba(143, 77, 31, 0.42);
+      border-radius: 999px;
+      border: 2px solid rgba(255, 251, 242, 0.85);
+    }
+
+    .viewer-stage.mode-reading .page.active::-webkit-scrollbar-track {
+      background: rgba(242, 229, 210, 0.55);
+      border-radius: 999px;
+    }
+
+    .viewer-stage.mode-fit .page.active {
+      overflow: hidden;
+    }
+
+    .page-content.tight-mode {
+      font-size: 0.94em;
+    }
+
+    .page-content.tight-mode h2 {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+    }
+
+    .page-content.tight-mode h3 {
+      margin-top: 12px;
+    }
+
+    .page-content.tight-mode p,
+    .page-content.tight-mode li {
+      margin-bottom: 6px;
+    }
+
+    .page-content.tight-mode .objective,
+    .page-content.tight-mode .mini-card,
+    .page-content.tight-mode .part,
+    .page-content.tight-mode .term,
+    .page-content.tight-mode .step,
+    .page-content.tight-mode .exercise,
+    .page-content.tight-mode .media,
+    .page-content.tight-mode .note,
+    .page-content.tight-mode .analogy,
+    .page-content.tight-mode .warning,
+    .page-content.tight-mode .practice,
+    .page-content.tight-mode .summary-box {
+      padding: 9px;
+    }
+
+    .scale-note {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      background: rgba(35, 26, 19, 0.72);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      z-index: 20;
+      display: none;
+    }
+
+    .viewer-stage.is-scaled .scale-note {
+      display: inline-flex;
+    }
+
+    .cover {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(15, 100, 91, 0.08), transparent 30%),
+        radial-gradient(circle at 20% 0%, rgba(143, 77, 31, 0.09), transparent 30%),
+        var(--surface);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 77, 31, 0.24);
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Merriweather", Georgia, serif;
+      margin: 0 0 10px;
+      line-height: 1.18;
+      color: #2a1f15;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4.6vw, 2.9rem);
+    }
+
+    h2 {
+      font-size: clamp(1.26rem, 2.4vw, 1.8rem);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+      margin-top: 16px;
+    }
+
+    h4 {
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: #312920;
+    }
+
+    .lead {
+      font-size: 1.06rem;
+      color: #44382d;
+      max-width: 760px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .cover-card,
+    .media,
+    .image-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .image-card img,
+    .cover-card img,
+    .media img {
+      width: 100%;
+      border-radius: 10px;
+      background: #f8fbff;
+      border: 1px solid #e6eaf2;
+      padding: 8px;
+      max-height: 300px;
+      object-fit: contain;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 0.81rem;
+      margin-top: 6px;
+    }
+
+    figcaption a,
+    .credits a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: #3e3328;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 4px 8px;
+    }
+
+    .two-col,
+    .three-col,
+    .four-col,
+    .toc,
+    .objectives,
+    .media-grid,
+    .part-list,
+    .terms,
+    .steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .two-col {
+      grid-template-columns: minmax(0, 1fr) minmax(230px, 0.75fr);
+      align-items: start;
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .four-col {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .toc {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      counter-reset: toc;
+    }
+
+    .toc a {
+      counter-increment: toc;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .toc strong {
+      display: block;
+    }
+
+    .toc span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .objectives {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .media-grid,
+    .part-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .terms {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .objective,
+    .mini-card,
+    .part,
+    .term,
+    .step,
+    .exercise,
+    .media {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .objective .icon,
+    .mini-card .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue-soft);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .part strong,
+    .term strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .note,
+    .analogy,
+    .warning,
+    .practice {
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      border: 1px solid;
+    }
+
+    .note {
+      background: var(--blue-soft);
+      border-color: #ced9ee;
+    }
+
+    .analogy {
+      background: var(--green-soft);
+      border-color: #cce5d7;
+    }
+
+    .warning {
+      background: var(--amber-soft);
+      border-color: #efd4ab;
+    }
+
+    .practice {
+      background: var(--red-soft);
+      border-color: #edc8bf;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      color: #4f4337;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 10px;
+      padding-left: 1.15rem;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .table-wrap {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 0;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9f3ea;
+      color: #3f3327;
+      font-size: 0.83rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 8px;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--accent-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .steps {
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      counter-increment: step;
+      padding-left: 46px;
+      min-height: 52px;
+    }
+
+    .step::before {
+      content: counter(step);
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-box {
+      background: linear-gradient(130deg, #7c2d12, #d24726);
+      color: #f2e8d9;
+      border-radius: 13px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .summary-box h3 {
+      color: #fff;
+    }
+
+    .credits {
+      color: #4d4338;
+      font-size: 0.89rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      body {
+        overflow: auto;
+      }
+
+      .nav {
+        display: flex;
+      }
+
+      .book-app {
+        height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .viewer-stage {
+        min-height: 75vh;
+      }
+
+      .two-col,
+      .three-col,
+      .four-col,
+      .toc,
+      .objectives,
+      .media-grid,
+      .part-list,
+      .terms {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        position: relative;
+        inset: auto;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .page-content {
+        transform: none !important;
+        width: auto !important;
+      }
+
+      .viewer-toolbar {
+        display: none;
+      }
+
+      .viewer-preference {
+        display: none;
+      }
+
+      .scale-note {
+        display: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        overflow: visible;
+        background: #fff;
+      }
+
+      .topbar,
+      .sidebar,
+      .viewer-toolbar,
+      .scale-note {
+        display: none;
+      }
+
+      .book-app,
+      .viewer,
+      .viewer-stage,
+      .book {
+        display: block;
+        height: auto;
+        overflow: visible;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .page {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+      }
+
+      .page-content {
+        transform: none !important;
+        width: auto !important;
+        padding: 20px;
+      }
+    }
+  
+
+    /* Ajustes específicos da apostila PowerPoint Online */
+    .brand {
+      color: var(--accent);
+    }
+
+    .cover {
+      min-height: 100%;
+      grid-template-columns: minmax(0, 1fr) minmax(310px, 0.92fr);
+      align-items: center;
+      gap: clamp(14px, 2vw, 24px);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(210, 71, 38, 0.14), transparent 30%),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.12), transparent 28%),
+        linear-gradient(135deg, #fffdf8, #fff4ee 52%, #eef4ff);
+    }
+
+    .cover .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      background: #fff1e9;
+      border: 1px solid #ffd2c1;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+
+    .cover h1 {
+      font-size: clamp(1.75rem, 4.1vw, 2.95rem);
+      letter-spacing: -0.035em;
+      margin-bottom: 10px;
+    }
+
+    .cover p {
+      font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+      color: #3f342d;
+      margin-bottom: 10px;
+      max-width: 700px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      background: #251912;
+      color: #fff7ed;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(37, 25, 18, 0.14);
+    }
+
+    .cover-art {
+      min-height: 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .monitor {
+      width: min(440px, 100%);
+      border-radius: 24px;
+      background: #151a23;
+      padding: 14px;
+      box-shadow: 0 24px 48px rgba(31, 41, 55, 0.22);
+      transform: rotate(1deg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ppt-screen {
+      background: #f8fafc;
+      min-height: 292px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .ppt-top {
+      height: 40px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      color: white;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .ppt-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      opacity: 0.82;
+    }
+
+    .ppt-ribbon {
+      height: 45px;
+      background: #fff7ed;
+      border-bottom: 1px solid #fed7aa;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      padding: 8px 12px;
+      color: #7c2d12;
+      font-size: 0.74rem;
+      overflow: hidden;
+    }
+
+    .tool-pill {
+      background: #fff;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 4px 7px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .ppt-body {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      min-height: 207px;
+    }
+
+    .slide-list {
+      background: #f1f5f9;
+      border-right: 1px solid #cbd5e1;
+      padding: 10px 8px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .mini-slide {
+      height: 40px;
+      background: white;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      padding: 5px;
+    }
+
+    .mini-line {
+      height: 4px;
+      background: #fb923c;
+      border-radius: 5px;
+      margin-bottom: 4px;
+      width: 70%;
+    }
+
+    .mini-line:nth-child(2) {
+      background: #94a3b8;
+      width: 92%;
+    }
+
+    .mini-line:nth-child(3) {
+      background: #cbd5e1;
+      width: 55%;
+    }
+
+    .slide-canvas {
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #fff, #f8fafc);
+    }
+
+    .slide-big {
+      width: min(290px, 100%);
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #fff7ed, #ffffff 55%, #eef2ff);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 17px;
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-big h3 {
+      margin: 0 0 7px;
+      font-size: 1.15rem;
+      line-height: 1.1;
+      color: #7c2d12;
+    }
+
+    .slide-big p {
+      font-size: 0.72rem;
+      line-height: 1.42;
+      color: #475569;
+      margin: 0;
+      width: 62%;
+    }
+
+    .slide-shape {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #d24726, #2563eb);
+      opacity: 0.92;
+    }
+
+    .slide-shape::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: white;
+      opacity: 0.85;
+    }
+
+    .chapter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+    }
+
+    .chapter-label::before {
+      content: "";
+      width: 30px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .grid-2,
+    .grid-3 {
+      display: grid;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .card strong {
+      color: #221814;
+    }
+
+    .box-title {
+      font-weight: 800;
+      display: block;
+      margin-bottom: 6px;
+      color: #221814;
+    }
+
+    .ai-box,
+    .example {
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      border: 1px solid;
+    }
+
+    .ai-box {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+    }
+
+    .example {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .screen-demo {
+      background: #101827;
+      border-radius: 16px;
+      padding: 12px;
+      margin: 14px 0;
+      color: #e5e7eb;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+    }
+
+    .screen-window {
+      background: #f8fafc;
+      color: #111827;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .appbar {
+      background: var(--accent);
+      color: white;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #fff7ed;
+      border-bottom: 1px solid #fed7aa;
+      font-size: 0.77rem;
+    }
+
+    .tab {
+      border: 1px solid #fed7aa;
+      background: white;
+      padding: 4px 7px;
+      border-radius: 8px;
+      color: #7c2d12;
+      font-weight: 800;
+    }
+
+    .workarea {
+      display: grid;
+      grid-template-columns: 105px 1fr 178px;
+      min-height: 330px;
+    }
+
+    .thumbs {
+      background: #f1f5f9;
+      border-right: 1px solid #cbd5e1;
+      padding: 12px 8px;
+    }
+
+    .thumb-card {
+      background: white;
+      border: 2px solid var(--accent);
+      height: 54px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      padding: 7px;
+      font-size: 0.62rem;
+      color: #64748b;
+    }
+
+    .editor-canvas {
+      padding: 20px;
+      background: #e2e8f0;
+      display: grid;
+      place-items: center;
+    }
+
+    .slide-edit {
+      width: min(470px, 100%);
+      aspect-ratio: 16 / 9;
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
+      border: 1px solid #cbd5e1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-edit .title-placeholder {
+      border: 2px dashed #fb923c;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #9a3412;
+      width: 76%;
+    }
+
+    .slide-edit .body-placeholder {
+      border: 2px dashed #94a3b8;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 12px;
+      width: 62%;
+      color: #64748b;
+      font-size: 0.84rem;
+    }
+
+    .slide-edit .visual-placeholder {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      width: 108px;
+      height: 108px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #d24726, #2563eb);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .side-panel {
+      background: #ffffff;
+      border-left: 1px solid #cbd5e1;
+      padding: 12px;
+      font-size: 0.8rem;
+    }
+
+    .designer-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px;
+      margin-top: 8px;
+    }
+
+    .kbd {
+      display: inline-block;
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      padding: 1px 7px;
+      background: #f8fafc;
+      font-family: Consolas, monospace;
+      font-size: 0.91em;
+      color: #111827;
+    }
+
+    .prompt {
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      margin: 10px 0 14px;
+    }
+
+    .rubric {
+      display: grid;
+      gap: 8px;
+    }
+
+    .rubric-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .footer-ref {
+      font-size: 0.84rem;
+      color: #4b5563;
+      word-break: break-word;
+    }
+
+    @media (max-width: 1080px) {
+      .cover {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .cover-art {
+        min-height: auto;
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .workarea {
+        grid-template-columns: 1fr;
+      }
+
+      .thumbs,
+      .side-panel {
+        display: none;
+      }
+
+      .slide-edit .visual-placeholder {
+        width: 90px;
+        height: 90px;
+        font-size: 0.7rem;
+      }
+
+      .rubric-item {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+    /* Correção específica da capa: redistribui conteúdo sem recorrer a zoom global */
+    .cover {
+      display: block;
+      min-height: 0;
+    }
+
+    .cover .page-content {
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 0.98fr) minmax(280px, 0.82fr);
+      align-items: center;
+      gap: clamp(12px, 1.8vw, 22px);
+      padding: clamp(14px, 1.8vw, 24px) !important;
+      overflow: hidden;
+    }
+
+    .cover .page-content > div:first-child {
+      align-self: center;
+      min-width: 0;
+    }
+
+    .cover .kicker {
+      margin-bottom: 8px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .cover h1 {
+      font-size: clamp(1.55rem, 3.25vw, 2.55rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+      max-width: 720px;
+    }
+
+    .cover p {
+      font-size: clamp(0.9rem, 1.06vw, 1rem);
+      line-height: 1.42;
+      margin-bottom: 0;
+      max-width: 650px;
+    }
+
+    .badge-row {
+      margin-top: 10px;
+      gap: 6px;
+    }
+
+    .badge {
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      line-height: 1.15;
+    }
+
+    .cover-art {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      align-self: center;
+      display: grid;
+      place-items: center;
+    }
+
+    .monitor {
+      width: min(385px, 100%);
+      border-radius: 20px;
+      padding: 11px;
+      transform: rotate(0.5deg);
+      box-shadow: 0 18px 36px rgba(31, 41, 55, 0.2);
+    }
+
+    .ppt-screen {
+      min-height: 0;
+      border-radius: 14px;
+    }
+
+    .ppt-top {
+      height: 34px;
+      padding: 0 10px;
+      gap: 7px;
+      font-size: 0.78rem;
+    }
+
+    .ppt-dot {
+      width: 8px;
+      height: 8px;
+    }
+
+    .ppt-ribbon {
+      height: 36px;
+      padding: 6px 10px;
+      gap: 5px;
+      font-size: 0.68rem;
+    }
+
+    .tool-pill {
+      padding: 3px 6px;
+      border-radius: 7px;
+    }
+
+    .ppt-body {
+      grid-template-columns: 62px 1fr;
+      min-height: 168px;
+    }
+
+    .slide-list {
+      padding: 8px 6px;
+      gap: 6px;
+    }
+
+    .mini-slide {
+      height: 32px;
+      border-radius: 7px;
+      padding: 4px;
+    }
+
+    .mini-line {
+      height: 3px;
+      margin-bottom: 3px;
+    }
+
+    .slide-canvas {
+      padding: 12px;
+    }
+
+    .slide-big {
+      width: min(245px, 100%);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .slide-big h3 {
+      font-size: 0.98rem;
+      margin-bottom: 5px;
+    }
+
+    .slide-big p {
+      font-size: 0.64rem;
+      line-height: 1.34;
+      width: 60%;
+    }
+
+    .slide-shape {
+      right: 13px;
+      bottom: 12px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+    }
+
+    .slide-shape::before {
+      inset: 11px;
+    }
+
+    @media (max-height: 760px) and (min-width: 1081px) {
+      .cover .page-content {
+        grid-template-columns: minmax(0, 1.08fr) minmax(250px, 0.72fr);
+        gap: 12px;
+        padding: 14px 18px !important;
+      }
+
+      .cover h1 {
+        font-size: clamp(1.45rem, 2.9vw, 2.2rem);
+        margin-bottom: 7px;
+      }
+
+      .cover p {
+        font-size: 0.88rem;
+        line-height: 1.34;
+      }
+
+      .badge-row {
+        margin-top: 8px;
+      }
+
+      .monitor {
+        width: min(330px, 100%);
+        padding: 9px;
+      }
+
+      .ppt-top {
+        height: 30px;
+      }
+
+      .ppt-ribbon {
+        height: 32px;
+      }
+
+      .ppt-body {
+        min-height: 145px;
+        grid-template-columns: 54px 1fr;
+      }
+
+      .mini-slide {
+        height: 27px;
+      }
+
+      .slide-canvas {
+        padding: 10px;
+      }
+
+      .slide-big {
+        width: min(210px, 100%);
+        padding: 11px;
+      }
+
+      .slide-big h3 {
+        font-size: 0.88rem;
+      }
+
+      .slide-big p {
+        font-size: 0.58rem;
+      }
+
+      .slide-shape {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .cover .page-content {
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+
+      .monitor {
+        width: min(420px, 100%);
+      }
+    }
+    @media print {
+      .cover .page-content {
+        height: auto;
+        overflow: visible;
+      }
+    }
+  
+
+    /* Ajustes da ficha de estudo */
+    .study-cover-note {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.72);
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .study-grid,
+    .review-grid,
+    .question-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .study-grid.two,
+    .review-grid.two,
+    .question-grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .study-grid.three,
+    .review-grid.three,
+    .question-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .study-card,
+    .objective-card,
+    .review-card,
+    .activity-card,
+    .annotation-box,
+    .rubric-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .objective-card strong,
+    .review-card strong,
+    .activity-card strong,
+    .study-card strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .study-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      background: #fff1e9;
+      border: 1px solid #ffd2c1;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .answer-lines {
+      min-height: 74px;
+      border-radius: 12px;
+      border: 1px dashed #d8b9a8;
+      background:
+        repeating-linear-gradient(to bottom, rgba(255,255,255,0.92) 0 27px, rgba(234,217,207,0.75) 28px 29px);
+      margin-top: 8px;
+      padding: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+
+
+    textarea.answer-lines,
+    .persistent-answer {
+      width: 100%;
+      display: block;
+      resize: vertical;
+      font-family: inherit;
+      line-height: 1.55;
+      outline: none;
+      overflow: auto;
+    }
+
+    textarea.answer-lines::placeholder {
+      color: var(--muted);
+      opacity: 0.82;
+    }
+
+    textarea.answer-lines:focus {
+      border-style: solid;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(210, 71, 38, 0.14);
+      color: var(--ink);
+      background:
+        repeating-linear-gradient(to bottom, rgba(255,255,255,0.98) 0 27px, rgba(234,217,207,0.75) 28px 29px);
+    }
+
+    .autosave-note {
+      font-size: 0.92rem;
+    }
+
+    .mini-rubric {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-rubric .rubric-box {
+      background: #fffaf5;
+    }
+
+    .concept-map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+      margin: 14px 0;
+    }
+
+    .concept-node {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 10px;
+      text-align: center;
+      position: relative;
+      min-height: 95px;
+    }
+
+    .concept-node::after {
+      content: "→";
+      position: absolute;
+      right: -13px;
+      top: 37%;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .concept-node:last-child::after {
+      content: "";
+    }
+
+    .concept-node b {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .slide-wireframe {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #111827;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .wireframe-slide {
+      background: linear-gradient(135deg, #fff7ed, #ffffff 58%, #eef4ff);
+      border-radius: 14px;
+      aspect-ratio: 16 / 9;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .wire-title,
+    .wire-text,
+    .wire-image,
+    .wire-footer {
+      border: 2px dashed rgba(210, 71, 38, 0.55);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.62);
+      color: #7c2d12;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .wire-title { width: 58%; height: 46px; margin-bottom: 14px; }
+    .wire-text { width: 50%; height: 108px; color: #475569; border-color: #94a3b8; }
+    .wire-image { position:absolute; right:22px; top:76px; width:34%; height:128px; border-color:#2563eb; color:#2563eb; }
+    .wire-footer { position:absolute; left:22px; right:22px; bottom:16px; height:28px; font-size:0.82rem; border-color:#cbd5e1; color:#64748b; }
+
+    .study-checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .study-checklist li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 8px;
+    }
+
+    .study-checklist li::before {
+      content: "□";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .glossary-list {
+      columns: 2;
+      column-gap: 26px;
+    }
+
+    .glossary-list p {
+      break-inside: avoid;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 1080px) {
+      .study-grid.two,
+      .study-grid.three,
+      .review-grid.two,
+      .review-grid.three,
+      .question-grid.two,
+      .question-grid.three,
+      .mini-rubric,
+      .concept-map {
+        grid-template-columns: 1fr;
+      }
+
+      .concept-node::after {
+        content: "↓";
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -16px;
+      }
+
+      .concept-node:last-child::after {
+        content: "";
+      }
+
+      .glossary-list {
+        columns: 1;
+      }
+    }
+
+  </style>
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="brand">Ficha de Estudo — PowerPoint Online</div>
+<nav aria-label="Navegação da ficha de estudo" class="nav">
+<a href="#sumario">Sumário</a>
+<a href="#diagnostico">Diagnóstico</a>
+<a href="#cap1">Conceitos</a>
+<a href="#cap3">Interface</a>
+<a href="#cap9">IA</a>
+<a href="#cap10">Projeto</a>
+<a href="#cap12">Revisão</a>
+</nav>
+</div>
+</header>
+<main class="book-app">
+<aside aria-label="Sumário lateral" class="sidebar">
+<h2>Sumário</h2>
+<p>Selecione uma parte da ficha para exibir no painel de leitura.</p>
+<nav class="sidebar-nav" id="sidebarNav">
+<a href="#capa">Capa</a>
+<a href="#orientacoes">Orientações de estudo</a>
+<a href="#sumario">Sumário</a>
+<a href="#diagnostico">Diagnóstico inicial</a>
+<a href="#cap1">1. Conceito e finalidade</a>
+<a href="#cap2">2. Primeiro acesso e criação</a>
+<a href="#cap3">3. Interface e ferramentas</a>
+<a href="#cap4">4. Slides, temas e layouts</a>
+<a href="#cap5">5. Textos e formatação</a>
+<a href="#cap6">6. Imagens e elementos visuais</a>
+<a href="#cap7">7. Transições e apresentação</a>
+<a href="#cap8">8. Colaboração e exportação</a>
+<a href="#cap9">9. Copilot, Designer e IA</a>
+<a href="#cap10">10. Laboratório prático</a>
+<a href="#cap11">11. Exercícios de fixação</a>
+<a href="#cap12">12. Revisão, autoavaliação e glossário</a>
+<a href="#referencias">Fontes e observações</a>
+</nav>
+</aside>
+<section aria-label="Área de exibição da ficha de estudo" class="viewer">
+<div class="viewer-toolbar">
+<button id="prevPage" type="button">◀ Anterior</button>
+<div class="viewer-status" id="viewerStatus">Capítulo 1 de 1</div>
+<label class="viewer-preference" for="scalePreference">
+          Exibição:
+          <select id="scalePreference">
+<option selected="" value="reading">Modo leitura</option>
+<option value="fit">Modo reduzido</option>
+</select>
+</label>
+<button id="nextPage" type="button">Próximo ▶</button>
+</div>
+<div class="viewer-stage" id="viewerStage">
+<div class="scale-note" id="scaleNote">Ajuste automático para caber na tela</div>
+<div class="book" id="bookPages">
+<section class="page cover" id="capa">
+<div class="page-content">
+<div>
+<div class="kicker">Ficha de estudo para iniciantes</div>
+<h1>Microsoft PowerPoint Online com Apoio de IA</h1>
+<p>Material de estudo para compreender, praticar e revisar os fundamentos da criação de apresentações no PowerPoint para a Web, com foco em organização visual, clareza de comunicação, colaboração online e uso responsável de recursos de inteligência artificial.</p>
+<div class="badge-row">
+<span class="badge">PowerPoint para a Web</span>
+<span class="badge">Slides básicos</span>
+<span class="badge">Apresentações</span>
+<span class="badge">Designer</span>
+<span class="badge">Copilot e IA</span>
+</div>
+<div class="study-cover-note">
+<strong>Como usar esta ficha:</strong> leia os conceitos, observe os exemplos, realize as atividades práticas, preencha os campos de anotação e finalize com o laboratório guiado e a autoavaliação.
+                </div>
+</div>
+<div aria-hidden="true" class="cover-art">
+<div class="monitor">
+<div class="ppt-screen">
+<div class="ppt-top"><span class="ppt-dot"></span><span class="ppt-dot"></span><span class="ppt-dot"></span> PowerPoint Online</div>
+<div class="ppt-ribbon">
+<span class="tool-pill">Página Inicial</span>
+<span class="tool-pill">Inserir</span>
+<span class="tool-pill">Design</span>
+<span class="tool-pill">Copilot</span>
+</div>
+<div class="ppt-body">
+<div class="slide-list">
+<div class="mini-slide"><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line"></div></div>
+<div class="mini-slide"><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line"></div></div>
+<div class="mini-slide"><div class="mini-line"></div><div class="mini-line"></div><div class="mini-line"></div></div>
+</div>
+<div class="slide-canvas">
+<div class="slide-big">
+<h3>Apresentação clara</h3>
+<p>Uma ideia por slide, texto curto e visual coerente.</p>
+<div class="slide-shape"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="orientacoes">
+<div class="page-content">
+<span class="study-label">Orientações</span>
+<h2>Como estudar PowerPoint Online com esta ficha</h2>
+<p class="lead">Esta ficha foi organizada para transformar a apostila em um roteiro de estudo ativo. O aluno não deve apenas ler: deve identificar partes da tela, executar comandos, comparar exemplos e produzir uma apresentação própria.</p>
+<div class="study-grid three">
+<div class="objective-card"><strong>1. Compreender</strong>Leia o conceito principal de cada parte e destaque palavras-chave como slide, layout, tema, transição, compartilhamento e exportação.</div>
+<div class="objective-card"><strong>2. Praticar</strong>Abra o PowerPoint Online, reproduza os passos indicados e registre o que conseguiu fazer sozinho.</div>
+<div class="objective-card"><strong>3. Revisar</strong>Use os quadros de revisão, atividades e autoavaliação para verificar se o aprendizado ficou claro.</div>
+</div>
+<div class="note"><span class="box-title">Objetivo geral</span>Ao final do estudo, o aluno deverá conseguir criar uma apresentação simples, escolher layout adequado, inserir texto e elementos visuais, apresentar em tela cheia, compartilhar o arquivo e usar a inteligência artificial como apoio, sem depender dela para pensar todo o conteúdo.</div>
+<h3>Materiais necessários</h3>
+<ul class="study-checklist">
+<li>Computador, tablet ou celular com acesso à internet.</li>
+<li>Navegador atualizado, como Edge, Chrome, Firefox ou Safari.</li>
+<li>Conta Microsoft ativa.</li>
+<li>Acesso ao OneDrive para salvar os arquivos.</li>
+<li>Tema simples para a apresentação prática: aula, trabalho escolar, relatório, seminário ou treinamento.</li>
+</ul>
+<div class="annotation-box">
+<strong>Anotação inicial do aluno:</strong> escreva qual tipo de apresentação você mais precisa aprender a criar.
+                <textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::orientacoes::resposta_1" placeholder="Minha necessidade principal é..." rows="3" spellcheck="true"></textarea>
+</div>
+</div>
+</section>
+<section class="page" id="sumario">
+<div class="page-content">
+<span class="study-label">Roteiro</span>
+<h2>Sumário da ficha de estudo</h2>
+<p class="lead">A sequência abaixo segue uma progressão didática: primeiro o aluno compreende o que é o PowerPoint Online, depois reconhece a interface, pratica recursos fundamentais e finaliza com um projeto completo.</p>
+<nav class="toc">
+<a href="#diagnostico">Diagnóstico inicial <span>Verificação do conhecimento prévio antes da prática.</span></a>
+<a href="#cap1">1. Conceito e finalidade <span>O que é PowerPoint Online e para que serve.</span></a>
+<a href="#cap2">2. Primeiro acesso e criação <span>Conta Microsoft, OneDrive, navegador e novo arquivo.</span></a>
+<a href="#cap3">3. Interface e ferramentas <span>Faixa de opções, miniaturas, tela do slide e painel lateral.</span></a>
+<a href="#cap4">4. Slides, temas e layouts <span>Estrutura visual e sequência lógica da apresentação.</span></a>
+<a href="#cap5">5. Textos e formatação <span>Títulos, tópicos, contraste, fontes e hierarquia visual.</span></a>
+<a href="#cap6">6. Imagens e elementos visuais <span>Imagens, formas, ícones, gráficos e direitos autorais.</span></a>
+<a href="#cap7">7. Transições e apresentação <span>Movimentos, tela cheia e condução da apresentação.</span></a>
+<a href="#cap8">8. Colaboração e exportação <span>Compartilhamento, permissões, comentários e PDF.</span></a>
+<a href="#cap9">9. Copilot, Designer e IA <span>Uso responsável da inteligência artificial como apoio.</span></a>
+<a href="#cap10">10. Laboratório prático <span>Construção guiada de uma apresentação completa.</span></a>
+<a href="#cap11">11. Exercícios de fixação <span>Questões práticas e análise de situações.</span></a>
+<a href="#cap12">12. Revisão e glossário <span>Checklist final, autoavaliação e termos essenciais.</span></a>
+</nav>
+</div>
+</section>
+<section class="page" id="diagnostico">
+<div class="page-content">
+<span class="study-label">Antes de começar</span>
+<h2>Diagnóstico inicial</h2>
+<p class="lead">Responda antes de estudar. O objetivo não é acertar tudo, mas identificar o que você já sabe e o que precisa desenvolver.</p><div class="note autosave-note"><strong>Campos editáveis: </strong>clique dentro de cada caixa para digitar. As respostas ficam salvas automaticamente neste navegador e podem ser alteradas quando quiser.</div>
+<div class="question-grid two">
+<div class="activity-card"><strong>1. O que é um slide?</strong><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::diagnostico::resposta_2" placeholder="Resposta do aluno..." rows="3" spellcheck="true"></textarea></div>
+<div class="activity-card"><strong>2. Qual é a diferença entre PowerPoint Online e PowerPoint instalado?</strong><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::diagnostico::resposta_3" placeholder="Resposta do aluno..." rows="3" spellcheck="true"></textarea></div>
+<div class="activity-card"><strong>3. Para que serve um layout?</strong><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::diagnostico::resposta_4" placeholder="Resposta do aluno..." rows="3" spellcheck="true"></textarea></div>
+<div class="activity-card"><strong>4. O que torna uma apresentação visualmente confusa?</strong><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::diagnostico::resposta_5" placeholder="Resposta do aluno..." rows="3" spellcheck="true"></textarea></div>
+</div>
+<h3>Checklist de conhecimento prévio</h3>
+<ul class="study-checklist">
+<li>Consigo acessar uma conta Microsoft.</li>
+<li>Sei criar um arquivo novo no navegador.</li>
+<li>Consigo digitar e formatar texto básico.</li>
+<li>Sei baixar ou salvar arquivos em PDF.</li>
+<li>Já usei alguma ferramenta de inteligência artificial para pedir ideias ou revisar textos.</li>
+</ul>
+<div class="warning"><span class="box-title">Leitura do resultado</span>Se você marcou poucos itens, avance com calma e execute cada prática. Se marcou quase todos, use a ficha para organizar o conhecimento e melhorar a qualidade visual das apresentações.</div>
+</div>
+</section>
+<section class="page" id="cap1">
+<div class="page-content">
+<span class="chapter-label">1. Conceito e finalidade</span>
+<h2>O que é o Microsoft PowerPoint Online</h2>
+<p class="lead">O PowerPoint Online, ou PowerPoint para a Web, é a versão do PowerPoint que funciona no navegador. Ele permite criar, editar, apresentar e compartilhar slides salvos na nuvem, normalmente pelo OneDrive.</p>
+<p>Uma apresentação é formada por slides. Cada slide deve organizar uma parte da explicação, combinando título, texto, imagem, forma, gráfico, tabela ou vídeo. A função do slide não é substituir o apresentador, mas apoiar a comunicação de uma ideia de maneira visual, resumida e estruturada.</p>
+<div class="concept-map">
+<div class="concept-node"><b>Ideia</b>O que será comunicado.</div>
+<div class="concept-node"><b>Roteiro</b>Ordem dos assuntos.</div>
+<div class="concept-node"><b>Slide</b>Unidade visual da apresentação.</div>
+<div class="concept-node"><b>Apresentação</b>Conjunto de slides.</div>
+<div class="concept-node"><b>Fala</b>Explicação do apresentador.</div>
+</div>
+<h3>Usos principais</h3>
+<div class="study-grid two">
+<div class="study-card"><strong>Aulas e cursos</strong>Organização de conteúdos, exemplos, imagens, perguntas e atividades para orientar a explicação do professor.</div>
+<div class="study-card"><strong>Trabalhos escolares</strong>Apresentação de pesquisas, seminários, resumos, temas históricos, científicos ou tecnológicos.</div>
+<div class="study-card"><strong>Reuniões e relatórios</strong>Exibição de resultados, propostas, indicadores, planos de ação e cronogramas.</div>
+<div class="study-card"><strong>Treinamentos</strong>Explicação de procedimentos, regras, rotinas, orientações de segurança e boas práticas.</div>
+</div>
+<table>
+<thead><tr><th>Versão</th><th>Onde funciona</th><th>Uso indicado</th><th>Limitação comum</th></tr></thead>
+<tbody>
+<tr><td>PowerPoint Online</td><td>Navegador</td><td>Criação, edição, colaboração e apresentação de slides básicos ou intermediários.</td><td>Depende de internet e pode ter menos recursos avançados.</td></tr>
+<tr><td>PowerPoint instalado</td><td>Windows ou macOS</td><td>Edição avançada, recursos complexos, controle refinado de animações e exportações.</td><td>Exige instalação e pode depender de licença.</td></tr>
+<tr><td>PowerPoint mobile</td><td>Celular ou tablet</td><td>Visualização, revisão, ajustes rápidos e apresentação simples.</td><td>Tela pequena dificulta edição detalhada.</td></tr>
+</tbody>
+</table>
+<div class="activity-card"><strong>Atividade de compreensão:</strong> escreva três situações reais em que você poderia usar uma apresentação de slides.<textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap1::resposta_6" placeholder="Situação 1... / Situação 2... / Situação 3..." rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+<section class="page" id="cap2">
+<div class="page-content">
+<span class="chapter-label">2. Primeiro acesso e criação</span>
+<h2>Como começar no PowerPoint Online</h2>
+<p class="lead">Para começar, o aluno precisa entender o caminho básico: abrir o navegador, acessar a conta Microsoft, entrar no ambiente do Microsoft 365, criar uma apresentação e nomear o arquivo.</p>
+<div class="steps">
+<div class="step"><strong>Abra o navegador.</strong><br/>Use Edge, Chrome, Firefox ou Safari atualizado.</div>
+<div class="step"><strong>Acesse sua conta Microsoft.</strong><br/>Entre com e-mail e senha. Tenha cuidado com páginas falsas e confira se está no serviço oficial.</div>
+<div class="step"><strong>Abra o PowerPoint Online.</strong><br/>Use o menu de aplicativos do Microsoft 365 ou acesse o PowerPoint pela Web.</div>
+<div class="step"><strong>Crie uma apresentação.</strong><br/>Escolha apresentação em branco para aprender do zero ou modelo pronto para partir de uma estrutura existente.</div>
+<div class="step"><strong>Nomeie o arquivo.</strong><br/>Troque nomes genéricos por nomes claros, como <em>Apresentação - Segurança Digital</em>.</div>
+</div>
+<h3>Modelo pronto ou arquivo em branco?</h3>
+<table>
+<thead><tr><th>Opção</th><th>Vantagem</th><th>Cuidado</th><th>Indicação didática</th></tr></thead>
+<tbody>
+<tr><td>Em branco</td><td>Permite aprender cada decisão: tema, layout, texto e imagem.</td><td>Exige mais organização visual.</td><td>Melhor para aulas iniciais.</td></tr>
+<tr><td>Modelo pronto</td><td>Entrega aparência profissional rapidamente.</td><td>O aluno pode manter textos e imagens que não combinam com o tema.</td><td>Útil depois que o aluno entende estrutura básica.</td></tr>
+</tbody>
+</table>
+<div class="note"><span class="box-title">Salvamento automático</span>No PowerPoint Online, os arquivos costumam ser salvos automaticamente na nuvem. Ainda assim, o aluno deve conferir o nome do arquivo, a pasta do OneDrive e se a conta correta está conectada.</div>
+<div class="activity-card"><strong>Prática guiada:</strong> crie uma apresentação chamada <em>Minha primeira apresentação</em>. No primeiro slide, escreva seu nome, o tema da apresentação e a data.<textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap2::resposta_7" placeholder="Anote aqui se conseguiu localizar o arquivo depois de fechar e abrir novamente..." rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+<section class="page" id="cap3">
+<div class="page-content">
+<span class="chapter-label">3. Interface e ferramentas</span>
+<h2>Conhecendo a tela do PowerPoint Online</h2>
+<p class="lead">A interface é o conjunto de áreas, botões, menus e painéis que permitem editar a apresentação. Reconhecer essas partes reduz insegurança e acelera o aprendizado.</p>
+<div aria-label="Ilustração didática da interface do PowerPoint Online" class="screen-demo">
+<div class="screen-window">
+<div class="appbar"><span>PowerPoint Online — Apresentação de estudo</span><span>Compartilhar</span></div>
+<div class="tabs"><span class="tab">Arquivo</span><span class="tab">Página Inicial</span><span class="tab">Inserir</span><span class="tab">Design</span><span class="tab">Transições</span><span class="tab">Animações</span><span class="tab">Apresentação</span><span class="tab">Revisão</span><span class="tab">Exibir</span><span class="tab">Copilot</span></div>
+<div class="workarea">
+<div class="thumbs"><div class="thumb-card">Slide 1</div><div class="thumb-card">Slide 2</div><div class="thumb-card">Slide 3</div></div>
+<div class="editor-canvas"><div class="slide-edit"><div class="title-placeholder">Título do slide</div><div class="body-placeholder">Texto curto, tópicos ou dados principais.</div><div class="visual-placeholder">Imagem<br/>ou forma</div></div></div>
+<div class="side-panel"><strong>Painel lateral</strong><div class="designer-card">Sugestões de design</div><div class="designer-card">Comentários</div><div class="designer-card">Copilot</div></div>
+</div>
+</div>
+</div>
+<table>
+<thead><tr><th>Área</th><th>Função</th><th>Como memorizar</th></tr></thead>
+<tbody>
+<tr><td>Barra superior</td><td>Mostra nome do arquivo, salvamento, compartilhamento e ações gerais.</td><td>Controle do arquivo.</td></tr>
+<tr><td>Faixa de opções</td><td>Reúne as abas com ferramentas: Página Inicial, Inserir, Design e outras.</td><td>Caixa de ferramentas.</td></tr>
+<tr><td>Miniaturas</td><td>Mostram os slides em tamanho reduzido.</td><td>Índice visual.</td></tr>
+<tr><td>Área do slide</td><td>Espaço principal de edição.</td><td>Mesa de trabalho.</td></tr>
+<tr><td>Painel lateral</td><td>Pode mostrar Designer, comentários, configurações ou Copilot.</td><td>Área de apoio.</td></tr>
+</tbody>
+</table>
+<h3>Abas essenciais</h3>
+<div class="study-grid three">
+<div class="study-card"><strong>Página Inicial</strong>Novo slide, layout, fonte, alinhamento, listas e organização básica.</div>
+<div class="study-card"><strong>Inserir</strong>Imagens, formas, ícones, caixas de texto, links, tabelas, vídeos e outros elementos.</div>
+<div class="study-card"><strong>Design</strong>Temas, variantes, sugestões de design e aparência geral.</div>
+<div class="study-card"><strong>Transições</strong>Efeitos entre slides.</div>
+<div class="study-card"><strong>Animações</strong>Movimento de objetos dentro do slide.</div>
+<div class="study-card"><strong>Apresentação</strong>Inicia a apresentação em tela cheia e permite testar a sequência.</div>
+</div>
+<div class="activity-card"><strong>Atividade de localização:</strong> abra o PowerPoint Online e localize as áreas da tabela. Marque quais encontrou sem ajuda.<textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap3::resposta_8" placeholder="Barra superior... Faixa de opções... Miniaturas... Área do slide... Painel lateral..." rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+<section class="page" id="cap4">
+<div class="page-content">
+<span class="chapter-label">4. Slides, temas e layouts</span>
+<h2>Organização visual da apresentação</h2>
+<p class="lead">Uma apresentação clara não depende apenas de cores bonitas. Ela depende de uma sequência lógica, de slides bem distribuídos e de layouts adequados ao conteúdo.</p>
+<table>
+<thead><tr><th>Termo</th><th>Significado</th><th>Exemplo prático</th></tr></thead>
+<tbody>
+<tr><td>Slide</td><td>Página individual da apresentação.</td><td>Capa, objetivo, explicação, exemplo e conclusão.</td></tr>
+<tr><td>Layout</td><td>Estrutura interna do slide.</td><td>Título + conteúdo, duas colunas, imagem com legenda.</td></tr>
+<tr><td>Tema</td><td>Conjunto de cores, fontes e estilos.</td><td>Visual padrão para todos os slides.</td></tr>
+<tr><td>Modelo</td><td>Arquivo pronto com design e estrutura sugeridos.</td><td>Modelo de relatório, aula, seminário ou proposta.</td></tr>
+</tbody>
+</table>
+<div aria-label="Modelo visual de slide bem organizado" class="slide-wireframe">
+<div class="wireframe-slide">
+<div class="wire-title">Título claro</div>
+<div class="wire-text">3 tópicos curtos</div>
+<div class="wire-image">Imagem ou gráfico</div>
+<div class="wire-footer">Fonte, data ou palavra-chave</div>
+</div>
+</div>
+<h3>Sequência básica recomendada</h3>
+<div class="study-grid three">
+<div class="study-card"><strong>1. Capa</strong>Título, subtítulo, nome do apresentador e data.</div>
+<div class="study-card"><strong>2. Objetivo</strong>O que o público vai entender ao final.</div>
+<div class="study-card"><strong>3. Desenvolvimento</strong>Divisão do conteúdo em partes pequenas.</div>
+<div class="study-card"><strong>4. Exemplo</strong>Imagem, situação real, comparação ou demonstração.</div>
+<div class="study-card"><strong>5. Conclusão</strong>Resumo dos pontos principais.</div>
+<div class="study-card"><strong>6. Encerramento</strong>Perguntas, contato, agradecimento ou próxima etapa.</div>
+</div>
+<div class="practice"><span class="box-title">Prática</span>Crie uma apresentação com cinco slides sobre um tema simples. Use pelo menos dois layouts diferentes e mantenha o mesmo tema visual em todos os slides.</div>
+<div class="warning"><span class="box-title">Erro comum</span>Colocar tudo em um único slide. Sempre que um slide parecer cheio demais, divida em dois ou três slides menores.</div>
+</div>
+</section>
+<section class="page" id="cap5">
+<div class="page-content">
+<span class="chapter-label">5. Textos e formatação</span>
+<h2>Como escrever melhor em slides</h2>
+<p class="lead">O texto em uma apresentação deve funcionar como apoio visual. Ele precisa ser curto, legível e organizado. Slides com parágrafos longos dificultam a leitura e competem com a fala do apresentador.</p>
+<h3>Regras didáticas para texto</h3>
+<div class="study-grid two">
+<div class="study-card"><strong>Uma ideia por slide</strong>Evite misturar muitos assuntos em uma única tela.</div>
+<div class="study-card"><strong>Título informativo</strong>O título deve indicar a ideia central, não apenas uma palavra genérica.</div>
+<div class="study-card"><strong>Tópicos curtos</strong>Prefira palavras-chave e frases pequenas.</div>
+<div class="study-card"><strong>Contraste adequado</strong>Texto escuro em fundo claro ou texto claro em fundo escuro.</div>
+</div>
+<table>
+<thead><tr><th>Texto inadequado</th><th>Texto adaptado para slide</th><th>Por que ficou melhor?</th></tr></thead>
+<tbody>
+<tr>
+<td>A internet é uma rede mundial de computadores que permite comunicação, acesso a informações, serviços digitais, compras, redes sociais, estudos e diversas outras atividades.</td>
+<td><strong>Internet</strong><br/>• Rede mundial de computadores<br/>• Comunicação e informação<br/>• Serviços, estudo e trabalho</td>
+<td>O texto ficou mais visual, mais rápido de ler e mais fácil de explicar oralmente.</td>
+</tr>
+</tbody>
+</table>
+<h3>Formatação básica</h3>
+<table>
+<thead><tr><th>Recurso</th><th>Uso correto</th><th>Cuidado</th></tr></thead>
+<tbody>
+<tr><td>Fonte</td><td>Escolha fonte simples e legível.</td><td>Evite muitas fontes diferentes.</td></tr>
+<tr><td>Tamanho</td><td>Use títulos maiores e corpo de texto confortável para leitura.</td><td>Texto pequeno demais prejudica quem está longe da tela.</td></tr>
+<tr><td>Negrito</td><td>Destaque palavras-chave.</td><td>Se tudo está em negrito, nada fica destacado.</td></tr>
+<tr><td>Cor</td><td>Ajuda a agrupar ideias e criar contraste.</td><td>Cores demais tornam o slide confuso.</td></tr>
+<tr><td>Alinhamento</td><td>Mantém a organização visual.</td><td>Elementos desalinhados dão impressão de descuido.</td></tr>
+</tbody>
+</table>
+<div class="activity-card"><strong>Exercício de reescrita:</strong> transforme o texto abaixo em três tópicos curtos para slide.<br/><em>“As senhas fortes são importantes porque protegem contas pessoais, evitam acessos indevidos e reduzem o risco de golpes digitais.”</em><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap5::resposta_9" placeholder="• ...
+• ...
+• ..." rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+<section class="page" id="cap6">
+<div class="page-content">
+<span class="chapter-label">6. Imagens e elementos visuais</span>
+<h2>Como usar imagens, formas e recursos visuais</h2>
+<p class="lead">Um bom elemento visual tem função didática. Ele pode explicar, exemplificar, comparar, orientar ou chamar atenção para uma informação. Elementos visuais sem relação com o conteúdo apenas decoram e podem atrapalhar.</p>
+<table>
+<thead><tr><th>Elemento</th><th>Para que serve</th><th>Cuidados</th></tr></thead>
+<tbody>
+<tr><td>Imagem</td><td>Mostrar objeto, pessoa, local, tela ou situação real.</td><td>Use boa resolução e relação clara com o tema.</td></tr>
+<tr><td>Forma</td><td>Criar caixas, setas, círculos, fluxos e destaques.</td><td>Mantenha padrão de cor e espessura.</td></tr>
+<tr><td>Ícone</td><td>Representar ideias com simplicidade.</td><td>Use ícones do mesmo estilo visual.</td></tr>
+<tr><td>Tabela</td><td>Organizar comparação e dados resumidos.</td><td>Não use tabela extensa demais no slide.</td></tr>
+<tr><td>Gráfico</td><td>Mostrar evolução, proporção ou comparação numérica.</td><td>Inclua título e evite excesso de elementos.</td></tr>
+<tr><td>Vídeo</td><td>Demonstrar procedimento ou exemplo dinâmico.</td><td>Teste antes e tenha alternativa caso a internet falhe.</td></tr>
+</tbody>
+</table>
+<div class="example"><span class="box-title">Modelo de slide visual</span>Tema: <strong>Cuidados com senhas</strong><br/>Lado esquerdo: três tópicos sobre senha forte.<br/>Lado direito: ícone de cadeado ou imagem relacionada à segurança.<br/>Rodapé: frase curta de reforço: <em>Senha é proteção pessoal</em>.</div>
+<h3>Checklist visual</h3>
+<ul class="study-checklist">
+<li>A imagem tem relação direta com o assunto.</li>
+<li>O texto continua legível depois da inserção da imagem.</li>
+<li>As cores do slide combinam entre si.</li>
+<li>O slide não está sobrecarregado.</li>
+<li>A imagem não possui marca d’água inadequada nem baixa resolução.</li>
+</ul>
+<div class="warning"><span class="box-title">Direitos autorais</span>Para trabalhos escolares, cite fontes quando necessário. Para materiais profissionais, cursos ou publicações, use imagens próprias, bancos autorizados, imagens livres ou elementos fornecidos pela própria ferramenta.</div>
+<div class="activity-card"><strong>Prática:</strong> escolha um slide com muito texto e substitua parte da explicação por uma imagem, forma, ícone ou diagrama simples.<textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap6::resposta_10" placeholder="Qual elemento visual foi escolhido? Por quê?" rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+<section class="page" id="cap7">
+<div class="page-content">
+<span class="chapter-label">7. Transições e apresentação</span>
+<h2>Movimento, sequência e modo apresentação</h2>
+<p class="lead">Transições e animações podem ajudar na condução da apresentação, mas devem ser usadas com moderação. A prioridade é a clareza do conteúdo.</p>
+<table>
+<thead><tr><th>Recurso</th><th>Onde acontece</th><th>Uso recomendado</th><th>Excesso prejudicial</th></tr></thead>
+<tbody>
+<tr><td>Transição</td><td>Entre um slide e outro.</td><td>Separar partes da apresentação com suavidade.</td><td>Usar um efeito diferente em cada slide.</td></tr>
+<tr><td>Animação</td><td>Em elementos dentro do slide.</td><td>Mostrar tópicos aos poucos.</td><td>Fazer textos e imagens pularem sem necessidade.</td></tr>
+<tr><td>Modo apresentação</td><td>Exibição em tela cheia.</td><td>Apresentar ao público com navegação sequencial.</td><td>Não testar antes da aula ou reunião.</td></tr>
+</tbody>
+</table>
+<h3>Procedimento para apresentar</h3>
+<ol>
+<li>Revise todos os slides.</li>
+<li>Verifique se textos e imagens estão legíveis.</li>
+<li>Clique em <strong>Apresentação de Slides</strong> ou opção equivalente.</li>
+<li>Escolha iniciar do começo ou do slide atual.</li>
+<li>Use setas, mouse ou barra de espaço para avançar.</li>
+<li>Pressione <span class="kbd">Esc</span> para sair da apresentação.</li>
+</ol>
+<div class="practice"><span class="box-title">Treino oral</span>Escolha três slides e apresente para um colega. O colega deve avaliar se a sequência fez sentido, se o texto estava grande o suficiente e se os efeitos ajudaram ou distraíram.</div>
+<div class="annotation-box"><strong>Anote sua principal dificuldade ao apresentar:</strong><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap7::resposta_11" placeholder="Minha dificuldade foi..." rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+<section class="page" id="cap8">
+<div class="page-content">
+<span class="chapter-label">8. Colaboração e exportação</span>
+<h2>Compartilhar, revisar e salvar em outros formatos</h2>
+<p class="lead">Uma das vantagens do PowerPoint Online é permitir que várias pessoas trabalhem no mesmo arquivo pela internet. Isso facilita trabalhos em grupo, revisões e envio de apresentações.</p>
+<h3>Compartilhamento</h3>
+<div class="study-grid two">
+<div class="study-card"><strong>Pode editar</strong>A pessoa convidada consegue modificar conteúdo, inserir elementos e alterar slides.</div>
+<div class="study-card"><strong>Pode comentar</strong>A pessoa sugere ajustes, mas não altera diretamente o conteúdo final.</div>
+<div class="study-card"><strong>Pode exibir</strong>A pessoa apenas visualiza, sem editar.</div>
+<div class="study-card"><strong>Link público ou restrito</strong>Links restritos exigem permissão; links abertos exigem cuidado para não expor o arquivo.</div>
+</div>
+<h3>Exportação</h3>
+<table>
+<thead><tr><th>Formato</th><th>Quando usar</th><th>Cuidado</th></tr></thead>
+<tbody>
+<tr><td>PDF</td><td>Enviar para leitura, impressão ou compartilhamento sem edição.</td><td>Animações e alguns efeitos não funcionam no PDF.</td></tr>
+<tr><td>PPTX</td><td>Continuar editando em outro computador com PowerPoint instalado.</td><td>Alguns elementos podem mudar se faltarem fontes ou recursos.</td></tr>
+<tr><td>Apresentação online</td><td>Mostrar diretamente no navegador.</td><td>Teste internet, conta e permissões antes.</td></tr>
+</tbody>
+</table>
+<div class="warning"><span class="box-title">Segurança no compartilhamento</span>Antes de enviar um link, confira se o arquivo contém dados pessoais, imagens de terceiros, notas internas ou informações que não deveriam ser públicas.</div>
+<div class="activity-card"><strong>Prática:</strong> compartilhe uma apresentação de teste com permissão apenas de visualização. Depois exporte a mesma apresentação em PDF.<textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap8::resposta_12" placeholder="Consegui compartilhar? Consegui exportar? O que mudou no PDF?" rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+<section class="page" id="cap9">
+<div class="page-content">
+<span class="chapter-label">9. Copilot, Designer e IA</span>
+<h2>Uso responsável da inteligência artificial no PowerPoint</h2>
+<p class="lead">Recursos como Copilot, Designer e outras ferramentas de inteligência artificial podem ajudar a planejar, revisar e melhorar apresentações, mas o aluno precisa avaliar criticamente o resultado.</p>
+<div class="ai-box"><span class="box-title">Ideia central</span>A inteligência artificial pode sugerir estrutura, reescrever textos, propor títulos, organizar tópicos e melhorar o visual. Mesmo assim, o responsável pelo conteúdo continua sendo o usuário.</div>
+<h3>Como a IA pode ajudar</h3>
+<div class="study-grid three">
+<div class="study-card"><strong>Planejamento</strong>Gerar roteiro inicial com capa, objetivos, tópicos e conclusão.</div>
+<div class="study-card"><strong>Resumo</strong>Transformar texto longo em tópicos curtos para slide.</div>
+<div class="study-card"><strong>Revisão</strong>Melhorar clareza, corrigir repetições e sugerir títulos.</div>
+<div class="study-card"><strong>Design</strong>Sugerir composição visual, imagens e organização do slide.</div>
+<div class="study-card"><strong>Acessibilidade</strong>Alertar sobre contraste, excesso de texto e legibilidade.</div>
+<div class="study-card"><strong>Roteiro de fala</strong>Criar notas para o apresentador explicar cada slide.</div>
+</div>
+<h3>Prompts úteis</h3>
+<div class="prompt">Crie um roteiro de 6 slides sobre segurança digital para iniciantes, com título, objetivo, três tópicos principais, exemplo prático e conclusão.</div>
+<div class="prompt">Transforme este parágrafo em 4 tópicos curtos para um slide, mantendo linguagem simples e direta: [cole o texto aqui].</div>
+<div class="prompt">Revise os títulos abaixo e sugira versões mais claras para uma apresentação educativa: [cole os títulos aqui].</div>
+<div class="warning"><span class="box-title">Cuidados obrigatórios</span>Confira informações, evite copiar respostas sem revisão, não envie dados sensíveis para ferramentas de inteligência artificial e adapte o material ao público real da apresentação.</div>
+<div class="activity-card"><strong>Atividade com IA:</strong> peça à IA um roteiro de apresentação sobre um tema simples. Depois marque o que você precisou corrigir: excesso de texto, informação genérica, ausência de exemplos, linguagem inadequada ou sequência fraca.<textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap9::resposta_13" placeholder="Correções realizadas..." rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+<section class="page" id="cap10">
+<div class="page-content">
+<span class="chapter-label">10. Laboratório prático</span>
+<h2>Projeto guiado: criando uma apresentação completa</h2>
+<p class="lead">Neste laboratório, o aluno vai criar uma apresentação simples, com estrutura mínima, design coerente e conteúdo revisado.</p>
+<h3>Tema sugerido</h3>
+<p>Crie uma apresentação sobre <strong>Boas práticas de segurança digital</strong>. O tema é adequado para iniciantes porque permite usar conceitos simples, exemplos práticos e elementos visuais claros.</p>
+<table>
+<thead><tr><th>Slide</th><th>Conteúdo obrigatório</th><th>Critério de qualidade</th></tr></thead>
+<tbody>
+<tr><td>1. Capa</td><td>Título, subtítulo, nome e data.</td><td>Identifica claramente o tema.</td></tr>
+<tr><td>2. Objetivo</td><td>O que o público aprenderá.</td><td>Usa frase curta e direta.</td></tr>
+<tr><td>3. Problema</td><td>Exemplo de risco digital.</td><td>Mostra uma situação realista.</td></tr>
+<tr><td>4. Boas práticas</td><td>Três recomendações principais.</td><td>Usa tópicos curtos.</td></tr>
+<tr><td>5. Exemplo visual</td><td>Imagem, ícone, forma ou fluxo.</td><td>O visual ajuda a explicar.</td></tr>
+<tr><td>6. Conclusão</td><td>Resumo e chamada para ação.</td><td>Fecha a apresentação com clareza.</td></tr>
+</tbody>
+</table>
+<h3>Etapas do laboratório</h3>
+<ol>
+<li>Crie a apresentação em branco.</li>
+<li>Nomeie o arquivo corretamente.</li>
+<li>Crie os seis slides indicados.</li>
+<li>Aplique um tema simples.</li>
+<li>Use pelo menos uma imagem ou ícone.</li>
+<li>Use no máximo cinco linhas de texto por slide.</li>
+<li>Revise contraste, alinhamento e tamanho da fonte.</li>
+<li>Apresente para alguém ou simule em voz alta.</li>
+<li>Exporte em PDF.</li>
+</ol>
+<div class="mini-rubric">
+<div class="rubric-box"><strong>Critérios de avaliação</strong><ul><li>Sequência lógica</li><li>Textos curtos</li><li>Visual coerente</li><li>Legibilidade</li><li>Uso adequado de imagem</li><li>Apresentação oral compreensível</li></ul></div>
+<div class="rubric-box"><strong>Registro do aluno</strong><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap10::resposta_14" placeholder="O que ficou bom? O que ainda preciso melhorar?" rows="3" spellcheck="true"></textarea></div>
+</div>
+</div>
+</section>
+<section class="page" id="cap11">
+<div class="page-content">
+<span class="chapter-label">11. Exercícios de fixação</span>
+<h2>Questões práticas e situações-problema</h2>
+<p class="lead">Use esta seção para revisar os conceitos e aplicar o conhecimento em situações reais.</p>
+<ol>
+<li><strong>Explique com suas palavras:</strong> qual é a função de um slide em uma apresentação?</li>
+<li><strong>Compare:</strong> qual é a diferença entre tema e layout?</li>
+<li><strong>Analise:</strong> por que um slide com parágrafo longo pode prejudicar a apresentação?</li>
+<li><strong>Resolva:</strong> você recebeu uma apresentação com muitas cores e fontes diferentes. Que ajustes faria primeiro?</li>
+<li><strong>Pratique:</strong> transforme um texto de 8 linhas em três tópicos curtos para slide.</li>
+<li><strong>Decida:</strong> quando é melhor exportar em PDF em vez de enviar o arquivo editável?</li>
+<li><strong>Cuide da segurança:</strong> o que verificar antes de compartilhar um link de apresentação?</li>
+<li><strong>Use IA com crítica:</strong> cite dois cuidados ao usar Copilot ou outra IA para criar slides.</li>
+</ol>
+<div class="activity-card"><strong>Resposta longa:</strong> descreva o processo completo para criar, revisar, apresentar e compartilhar uma apresentação de cinco slides.<textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::cap11::resposta_15" placeholder="Primeiro eu... Depois... Por fim..." rows="3" spellcheck="true"></textarea></div>
+<h3>Correção orientada</h3>
+<table>
+<thead><tr><th>Competência</th><th>O que observar</th><th>Como melhorar</th></tr></thead>
+<tbody>
+<tr><td>Organização</td><td>Os slides seguem uma ordem clara?</td><td>Reorganize em começo, desenvolvimento e conclusão.</td></tr>
+<tr><td>Texto</td><td>Há excesso de frases longas?</td><td>Transforme em tópicos curtos.</td></tr>
+<tr><td>Visual</td><td>Há cores, fontes ou imagens demais?</td><td>Padronize tema, alinhamento e elementos.</td></tr>
+<tr><td>Apresentação</td><td>A fala complementa os slides?</td><td>Use notas de apresentação e ensaie.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="page" id="cap12">
+<div class="page-content">
+<span class="chapter-label">12. Revisão e glossário</span>
+<h2>Autoavaliação final</h2>
+<p class="lead">Marque os itens que você já consegue realizar sem ajuda. Os itens não marcados indicam pontos para revisar.</p>
+<ul class="study-checklist">
+<li>Sei explicar o que é PowerPoint Online.</li>
+<li>Consigo criar uma apresentação em branco.</li>
+<li>Sei nomear e localizar o arquivo no OneDrive.</li>
+<li>Reconheço faixa de opções, miniaturas, área do slide e painel lateral.</li>
+<li>Consigo inserir novo slide e escolher layout.</li>
+<li>Sei escrever títulos e tópicos curtos.</li>
+<li>Consigo inserir imagem, forma ou ícone com função didática.</li>
+<li>Consigo aplicar tema visual sem exageros.</li>
+<li>Sei iniciar o modo apresentação.</li>
+<li>Consigo compartilhar com permissão adequada.</li>
+<li>Consigo exportar a apresentação em PDF.</li>
+<li>Uso IA como apoio, revisando e adaptando as sugestões.</li>
+</ul>
+<h3>Glossário essencial</h3>
+<div class="glossary-list">
+<p><strong>Slide:</strong> página individual da apresentação.</p>
+<p><strong>Layout:</strong> organização interna dos elementos do slide.</p>
+<p><strong>Tema:</strong> conjunto de cores, fontes e estilos da apresentação.</p>
+<p><strong>Modelo:</strong> apresentação pronta usada como ponto de partida.</p>
+<p><strong>Faixa de opções:</strong> área com abas e ferramentas do PowerPoint.</p>
+<p><strong>Miniaturas:</strong> lista visual dos slides.</p>
+<p><strong>Painel lateral:</strong> área que pode exibir comentários, Designer ou Copilot.</p>
+<p><strong>Transição:</strong> efeito de passagem entre slides.</p>
+<p><strong>Animação:</strong> movimento aplicado a objetos dentro do slide.</p>
+<p><strong>Designer:</strong> recurso que sugere opções visuais para o slide.</p>
+<p><strong>Copilot:</strong> assistente com inteligência artificial integrado a recursos Microsoft, quando disponível.</p>
+<p><strong>OneDrive:</strong> serviço de armazenamento em nuvem usado para salvar e acessar arquivos.</p>
+<p><strong>Exportar:</strong> salvar ou gerar o arquivo em outro formato, como PDF.</p>
+<p><strong>Permissão:</strong> nível de acesso concedido a outra pessoa: visualizar, comentar ou editar.</p>
+</div>
+<div class="summary-box"><h3>Síntese final</h3><p>Uma boa apresentação nasce de três cuidados: conteúdo bem organizado, visual limpo e fala preparada. O PowerPoint Online oferece as ferramentas; o aluno precisa aplicar critério, revisão e clareza.</p></div>
+</div>
+</section>
+<section class="page" id="referencias">
+<div class="page-content">
+<span class="study-label">Encerramento</span>
+<h2>Fontes e observações finais</h2>
+<p class="lead">Esta ficha foi adaptada a partir da página original de PowerPoint Online enviada para a atividade. O conteúdo foi reorganizado para estudo ativo, com objetivos, práticas, exercícios, checklist, laboratório guiado e glossário.</p>
+<div class="note"><span class="box-title">Observação pedagógica</span>As telas do PowerPoint Online podem mudar conforme atualizações da Microsoft, tipo de conta, assinatura, navegador e disponibilidade regional. O mais importante é compreender a lógica das ferramentas: criar slides, organizar conteúdo, inserir elementos, apresentar, compartilhar e revisar.</div>
+<h3>Registro final do aluno</h3>
+<div class="annotation-box"><strong>O que aprendi nesta ficha?</strong><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::referencias::resposta_16" placeholder="Aprendi que..." rows="3" spellcheck="true"></textarea></div>
+<div class="annotation-box"><strong>O que ainda preciso praticar?</strong><textarea aria-label="Campo de resposta do aluno. O conteúdo é salvo automaticamente neste navegador." class="answer-lines persistent-answer" data-storage-key="ficha_powerpoint_online_ia::referencias::resposta_17" placeholder="Preciso praticar..." rows="3" spellcheck="true"></textarea></div>
+</div>
+</section>
+</div>
+</div>
+</section>
+</main>
+<script>
+    (function () {
+      const stage = document.getElementById("viewerStage");
+      const book = document.getElementById("bookPages");
+      const pages = Array.from(book.querySelectorAll(".page"));
+      const sidebarLinks = Array.from(document.querySelectorAll("#sidebarNav a"));
+      const topLinks = Array.from(document.querySelectorAll(".topbar .nav a"));
+      const prevBtn = document.getElementById("prevPage");
+      const nextBtn = document.getElementById("nextPage");
+      const status = document.getElementById("viewerStatus");
+      const scalePreference = document.getElementById("scalePreference");
+      const scaleNote = document.getElementById("scaleNote");
+
+      if (!stage || pages.length === 0 || !prevBtn || !nextBtn || !status) {
+        return;
+      }
+
+
+
+      function isEditableTarget(target) {
+        if (!target) {
+          return false;
+        }
+        const tagName = target.tagName ? target.tagName.toLowerCase() : "";
+        return tagName === "textarea" || tagName === "input" || tagName === "select" || target.isContentEditable;
+      }
+
+      function initializePersistentAnswers() {
+        const answers = Array.from(document.querySelectorAll(".persistent-answer[data-storage-key]"));
+        answers.forEach((field) => {
+          const key = field.getAttribute("data-storage-key");
+          if (!key) {
+            return;
+          }
+
+          const saved = localStorage.getItem(key);
+          if (saved !== null) {
+            field.value = saved;
+          }
+
+          field.addEventListener("input", () => {
+            localStorage.setItem(key, field.value);
+          });
+        });
+      }
+
+      function prepareContentWrappers() {
+        pages.forEach((page) => {
+          if (page.querySelector(":scope > .page-content")) {
+            return;
+          }
+          const wrapper = document.createElement("div");
+          wrapper.className = "page-content";
+          while (page.firstChild) {
+            wrapper.appendChild(page.firstChild);
+          }
+          page.appendChild(wrapper);
+        });
+      }
+
+      function isDesktopViewer() {
+        return window.matchMedia("(min-width: 1081px)").matches;
+      }
+
+      let activeIndex = 0;
+
+      function indexFromHash() {
+        const hash = window.location.hash.replace("#", "");
+        if (!hash) {
+          return 0;
+        }
+        const found = pages.findIndex((page) => page.id === hash);
+        return found >= 0 ? found : 0;
+      }
+
+      function fitActivePage() {
+        if (!isDesktopViewer()) {
+          stage.classList.remove("is-scaled");
+          stage.classList.remove("mode-reading", "mode-fit");
+          return;
+        }
+
+        const page = pages[activeIndex];
+        const content = page.querySelector(":scope > .page-content");
+        if (!content) {
+          return;
+        }
+
+        const preference = scalePreference ? scalePreference.value : "reading";
+        stage.classList.toggle("mode-reading", preference === "reading");
+        stage.classList.toggle("mode-fit", preference === "fit");
+        content.classList.toggle("tight-mode", preference === "fit");
+
+        if (preference === "reading") {
+          content.style.transform = "none";
+          content.style.width = "auto";
+          stage.classList.remove("is-scaled");
+          if (scaleNote) {
+            scaleNote.textContent = "Modo leitura · rolagem ativa";
+          }
+          return;
+        }
+
+        content.style.transform = "scale(1)";
+        content.style.width = "100%";
+
+        const paddingAllowance = 4;
+        const availableW = page.clientWidth - paddingAllowance;
+        const availableH = page.clientHeight - paddingAllowance;
+        const naturalW = content.scrollWidth;
+        const naturalH = content.scrollHeight;
+
+        if (!naturalW || !naturalH) {
+          return;
+        }
+
+        const ratioW = availableW / naturalW;
+        const ratioH = availableH / naturalH;
+        let scale = Math.min(1, ratioW, ratioH);
+
+        const minScale = 0.56;
+        scale = Math.max(minScale, scale);
+
+        // Guarantee fit even after minScale clamp.
+        const forcedFit = Math.min(1, ratioW, ratioH);
+        if (scale > forcedFit) {
+          scale = forcedFit;
+        }
+
+        content.style.transform = "scale(" + scale + ")";
+        content.style.width = (100 / scale) + "%";
+        stage.classList.toggle("is-scaled", scale < 0.999);
+
+        if (scaleNote) {
+          const percent = Math.round(scale * 100);
+          const modeName = "Modo reduzido";
+          scaleNote.textContent = modeName + " · " + percent + "%";
+        }
+      }
+
+      function syncActiveLinks() {
+        const id = pages[activeIndex].id;
+        sidebarLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+        });
+      }
+
+      function updateStatus() {
+        status.textContent = "Capítulo " + (activeIndex + 1) + " de " + pages.length;
+        prevBtn.disabled = activeIndex === 0;
+        nextBtn.disabled = activeIndex === pages.length - 1;
+      }
+
+      function showPage(index, updateHash) {
+        activeIndex = Math.max(0, Math.min(pages.length - 1, index));
+
+        pages.forEach((page, i) => {
+          page.classList.toggle("active", i === activeIndex);
+          page.setAttribute("aria-hidden", i === activeIndex ? "false" : "true");
+        });
+
+        updateStatus();
+        syncActiveLinks();
+        fitActivePage();
+
+        if (updateHash) {
+          history.replaceState(null, "", "#" + pages[activeIndex].id);
+        }
+      }
+
+      function handleLinkClick(event) {
+        const href = event.currentTarget.getAttribute("href") || "";
+        if (!href.startsWith("#")) {
+          return;
+        }
+        const id = href.slice(1);
+        const idx = pages.findIndex((page) => page.id === id);
+        if (idx < 0) {
+          return;
+        }
+
+        if (isDesktopViewer()) {
+          event.preventDefault();
+          showPage(idx, true);
+        }
+      }
+
+      sidebarLinks.forEach((link) => link.addEventListener("click", handleLinkClick));
+      topLinks.forEach((link) => link.addEventListener("click", handleLinkClick));
+
+      prevBtn.addEventListener("click", () => showPage(activeIndex - 1, true));
+      nextBtn.addEventListener("click", () => showPage(activeIndex + 1, true));
+
+      if (scalePreference) {
+        scalePreference.addEventListener("change", () => {
+          showPage(activeIndex, false);
+        });
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (!isDesktopViewer() || isEditableTarget(event.target)) {
+          return;
+        }
+        if (event.key === "ArrowRight") {
+          showPage(activeIndex + 1, true);
+        }
+        if (event.key === "ArrowLeft") {
+          showPage(activeIndex - 1, true);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (!isDesktopViewer()) {
+          stage.classList.remove("is-scaled");
+          stage.classList.remove("mode-reading", "mode-fit");
+          pages.forEach((page) => {
+            const content = page.querySelector(":scope > .page-content");
+            if (content) {
+              content.style.transform = "none";
+              content.style.width = "auto";
+              content.classList.remove("tight-mode");
+            }
+            page.classList.add("active");
+            page.setAttribute("aria-hidden", "false");
+          });
+          return;
+        }
+
+        showPage(activeIndex, false);
+      });
+
+      initializePersistentAnswers();
+      prepareContentWrappers();
+      const initial = indexFromHash();
+      if (isDesktopViewer()) {
+        showPage(initial, false);
+      } else {
+        activeIndex = initial;
+        updateStatus();
+        syncActiveLinks();
+      }
+    })();
+  </script>
+</body>
+</html>
